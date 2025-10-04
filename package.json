@@ -1,0 +1,35 @@
+{
+  "name": "abu-asif-ims",
+  "version": "1.0.0",
+  "description": "Abu Asif Inventory Management System - Track Oil and A4 Paper stock with multilingual support (English/Urdu)",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx serve .",
+    "dev": "npx serve . -l 3000",
+    "build": "echo 'Static site - no build required'",
+    "deploy": "vercel --prod"
+  },
+  "keywords": [
+    "inventory",
+    "management",
+    "stock",
+    "tracking",
+    "multilingual",
+    "english",
+    "urdu",
+    "vercel"
+  ],
+  "author": "Abu Asif",
+  "license": "MIT",
+  "devDependencies": {
+    "serve": "^14.2.1"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-username/abu-asif-ims.git"
+  },
+  "homepage": "https://abu-asif-ims.vercel.app"
+}

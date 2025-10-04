@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abu Asif IMS</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <div class="header-text">
+                    <h1><i class="fas fa-boxes"></i> <span data-translate="title">Abu Asif IMS</span></h1>
+                    <p data-translate="subtitle">Track your Oil and PP 4 stock</p>
+                </div>
+                <div class="language-toggle">
+                    <button id="language-btn" class="btn-language" onclick="toggleLanguage()">
+                        <i class="fas fa-globe"></i>
+                        <span id="current-lang">EN</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <div class="dashboard">
+            <!-- Current Stock Section -->
+            <section class="stock-section">
+                <h2><i class="fas fa-warehouse"></i> <span data-translate="current_stock">Current Stock</span></h2>
+                <div class="stock-cards">
+                    <div class="stock-card oil">
+                        <div class="stock-icon">
+                            <i class="fas fa-oil-can"></i>
+                        </div>
+                        <div class="stock-info">
+                            <h3>OIL-001 (<span data-translate="oil">Oil</span>)</h3>
+                            <div class="stock-quantity" id="oil-stock">0</div>
+                            <span class="stock-unit" data-translate="bottles">bottles</span>
+                        </div>
+                        <div class="stock-actions">
+                            <button onclick="adjustStock('oil', 1)" class="btn-add">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                            <button onclick="adjustStock('oil', -1)" class="btn-remove">
+                                <i class="fas fa-minus"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="stock-card a4">
+                        <div class="stock-icon">
+                            <i class="fas fa-file-alt"></i>
+                        </div>
+                        <div class="stock-info">
+                            <h3>PPR-001 (<span data-translate="a4_paper">A4 Paper</span>)</h3>
+                            <div class="stock-quantity" id="a4-stock">0</div>
+                            <span class="stock-unit" data-translate="reams">reams</span>
+                        </div>
+                        <div class="stock-actions">
+                            <button onclick="adjustStock('a4', 1)" class="btn-add">
+                                <i class="fas fa-plus"></i>
+                            </button>
+                            <button onclick="adjustStock('a4', -1)" class="btn-remove">
+                                <i class="fas fa-minus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Add Stock Section -->
+            <section class="add-stock-section">
+                <h2><i class="fas fa-plus-circle"></i> <span data-translate="manage_stock">Manage Stock</span></h2>
+                
+                <!-- Set Initial Stock -->
+                <div class="initial-stock-section">
+                    <h3><i class="fas fa-cog"></i> <span data-translate="set_initial_stock">Set Initial Stock</span></h3>
+                    <form id="initial-stock-form" class="stock-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="initial-oil" data-translate="oil_stock">OIL-001 Stock:</label>
+                                <input type="number" id="initial-oil" min="0" placeholder="e.g. 75" value="0">
+                            </div>
+                            <div class="form-group">
+                                <label for="initial-a4" data-translate="a4_stock">PPR-001 Stock:</label>
+                                <input type="number" id="initial-a4" min="0" placeholder="e.g. 100" value="0">
+                            </div>
+                        </div>
+                        <button type="submit" class="btn-warning">
+                            <i class="fas fa-sync"></i> <span data-translate="set_initial_stock">Set Initial Stock</span>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Add Stock -->
+                <div class="add-stock-subsection">
+                    <h3><i class="fas fa-plus"></i> <span data-translate="add_more_stock">Add More Stock</span></h3>
+                    <form id="add-stock-form" class="stock-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="item-type" data-translate="item_type">Item Type:</label>
+                                <select id="item-type" required>
+                                    <option value="" data-translate="select_item">Select item...</option>
+                                    <option value="oil">OIL-001 (<span data-translate="oil">Oil</span>)</option>
+                                    <option value="a4">PPR-001 (<span data-translate="a4_paper">A4 Paper</span>)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="quantity" data-translate="quantity">Quantity:</label>
+                                <input type="number" id="quantity" min="1" placeholder="e.g. 25" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn-primary">
+                            <i class="fas fa-plus"></i> <span data-translate="add_to_stock">Add to Stock</span>
+                        </button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Customer Orders Section -->
+            <section class="orders-section">
+                <h2><i class="fas fa-shopping-cart"></i> <span data-translate="customer_orders">Customer Orders</span></h2>
+                <form id="order-form" class="order-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="customer-name" data-translate="customer_name">Customer Name:</label>
+                            <input type="text" id="customer-name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="order-item" data-translate="item">Item:</label>
+                            <select id="order-item" required>
+                                <option value="" data-translate="select_item">Select item...</option>
+                                <option value="oil">OIL-001 (<span data-translate="oil">Oil</span>)</option>
+                                <option value="a4">PPR-001 (<span data-translate="a4_paper">A4 Paper</span>)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="order-quantity" data-translate="quantity">Quantity:</label>
+                            <input type="number" id="order-quantity" min="1" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="delivery-location" data-translate="delivery_location">Delivery Location:</label>
+                            <input type="text" id="delivery-location" placeholder="Enter delivery address" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-success">
+                            <i class="fas fa-check"></i> <span data-translate="process_order">Process Order</span>
+                    </button>
+                </form>
+            </section>
+
+            <!-- Recent Orders Section -->
+            <section class="recent-orders-section">
+                <div class="orders-header">
+                    <h2><i class="fas fa-history"></i> <span data-translate="recent_orders">Recent Orders</span></h2>
+                    <div class="export-buttons">
+                        <button onclick="exportToCSV()" class="btn-export">
+                            <i class="fas fa-file-csv"></i> <span data-translate="export_csv">Export CSV</span>
+                        </button>
+                        <button onclick="exportData()" class="btn-export">
+                            <i class="fas fa-download"></i> <span data-translate="export_json">Export JSON</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="orders-stats">
+                    <div class="stat-card">
+                        <div class="stat-number" id="total-orders">0</div>
+                        <div class="stat-label" data-translate="total_orders">Total Orders</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="today-orders">0</div>
+                        <div class="stat-label" data-translate="todays_orders">Today's Orders</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="last-order-time">Never</div>
+                        <div class="stat-label" data-translate="last_order">Last Order</div>
+                    </div>
+                </div>
+                <div id="orders-list" class="orders-list">
+                    <p class="no-orders" data-translate="no_orders">No orders yet</p>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Success/Error Messages -->
+    <div id="message-container" class="message-container"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
